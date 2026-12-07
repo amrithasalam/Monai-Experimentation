@@ -1,0 +1,16 @@
+# Pinned core dependencies verified inside ./venv (Python 3.11.9)
+monailabel==0.8.8
+monai==1.6.2
+torch==2.15.0
+torchvision==0.29.2
+nibabel==5.5.0
+numpy==2.4.6
+matplotlib==3.11.2
+requests==2.34.2
+fastapi==0.165.1
+uvicorn==0.55.0
+python-multipart==0.0.34
+SimpleITK==2.5.8
+pydicom==3.0.2
+pynrrd==1.1.4
+pydantic==2.14.4
