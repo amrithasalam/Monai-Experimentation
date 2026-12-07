@@ -20,6 +20,7 @@ $env:XDG_CACHE_HOME = Join-Path $script:RepoRoot ".cache\xdg"
 $env:MPLCONFIGDIR = Join-Path $script:RepoRoot ".cache\matplotlib"
 $env:HF_HOME = Join-Path $script:RepoRoot ".cache\huggingface"
 $env:MONAI_LABEL_SESSION_PATH = Join-Path $script:RepoRoot ".cache\monailabel\sessions"
+$env:MONAI_LABEL_DATASTORE_CACHE_PATH = Join-Path $script:RepoRoot ".cache\monailabel\datastore"
 $env:PYTHONUTF8 = "1"
 
 # Ensure cache directories exist
@@ -30,7 +31,8 @@ foreach ($dir in @(
     $env:XDG_CACHE_HOME,
     $env:MPLCONFIGDIR,
     $env:HF_HOME,
-    $env:MONAI_LABEL_SESSION_PATH
+    $env:MONAI_LABEL_SESSION_PATH,
+    $env:MONAI_LABEL_DATASTORE_CACHE_PATH
 )) {
     if (-not (Test-Path $dir)) {
         New-Item -ItemType Directory -Path $dir -Force | Out-Null

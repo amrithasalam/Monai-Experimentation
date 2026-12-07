@@ -17,6 +17,7 @@ export XDG_CACHE_HOME="$MONAI_PROJECT_ROOT/.cache/xdg"
 export MPLCONFIGDIR="$MONAI_PROJECT_ROOT/.cache/matplotlib"
 export HF_HOME="$MONAI_PROJECT_ROOT/.cache/huggingface"
 export MONAI_LABEL_SESSION_PATH="$MONAI_PROJECT_ROOT/.cache/monailabel/sessions"
+export MONAI_LABEL_DATASTORE_CACHE_PATH="$MONAI_PROJECT_ROOT/.cache/monailabel/datastore"
 export PYTHONUTF8=1
 
 mkdir -p \
@@ -26,7 +27,8 @@ mkdir -p \
   "$XDG_CACHE_HOME" \
   "$MPLCONFIGDIR" \
   "$HF_HOME" \
-  "$MONAI_LABEL_SESSION_PATH"
+  "$MONAI_LABEL_SESSION_PATH" \
+  "$MONAI_LABEL_DATASTORE_CACHE_PATH"
 
 if [ -d "$MONAI_PROJECT_ROOT/venv/Scripts" ]; then
   export VIRTUAL_ENV="$MONAI_PROJECT_ROOT/venv"

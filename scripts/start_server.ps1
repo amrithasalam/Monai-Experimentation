@@ -58,4 +58,10 @@ if ($ExtraArgs) {
     $cmdArgs += $ExtraArgs
 }
 
+# Clear stale sam2 image cache folder before startup to avoid OneDrive rmdir locks
+$Sam2Cache = Join-Path $env:MONAI_LABEL_DATASTORE_CACHE_PATH "sam2"
+if (Test-Path $Sam2Cache) {
+    Remove-Item -Recurse -Force $Sam2Cache -ErrorAction SilentlyContinue
+}
+
 python @cmdArgs
